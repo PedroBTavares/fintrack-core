@@ -1,7 +1,7 @@
-import { calculateBalance, filterTransactions } from "./transactions.js";
+import { addTransaction, calculateBalance, filterTransactions, Transaction } from "./transactions.js";
 
 try {
-    console.log(calculateBalance());
+    console.log(addTransaction(4, "transação 5", 40, "EXPENSE"));
 } catch (error) {
     console.log(error.name + ": " + error.message)
 }

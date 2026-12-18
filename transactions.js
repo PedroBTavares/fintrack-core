@@ -1,6 +1,4 @@
-import { formatCurrency } from "./formatters.js";
-
-class Transaction {
+export class Transaction {
     constructor(id, description, value, type){
         this.id = id;
         this.description = description;
@@ -33,4 +31,8 @@ export function calculateBalance(){
             return i - transaction.value;
         }
     }, 0);
+}
+
+export function addTransaction(id, description, value, type){
+    return [...transactions, new Transaction(id, description, value, type)];
 }
