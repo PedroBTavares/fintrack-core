@@ -1,7 +1,7 @@
-import { formatCurrency } from "./formatters.js";
+import { filterTransactions } from "./transactions.js";
 
-try{
-    console.log(formatCurrency(12.128));
+try {
+    console.log(filterTransactions("EXPENSE"));
 } catch (error) {
-    console.log(error.name + ": " + error.message);
+    console.log(error.name + ": " + error.message)
 }
