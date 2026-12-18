@@ -1,1 +1,7 @@
-console.log("FintTrack Core v1.0.0");
+import { formatCurrency } from "./formatters.js";
+
+try{
+    console.log(formatCurrency(12.128));
+} catch (error) {
+    console.log(error.name + ": " + error.message);
+}
