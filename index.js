@@ -1,0 +1,1 @@
+console.log("FintTrack Core v1.0.0");
