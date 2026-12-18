@@ -4,16 +4,16 @@ class Transaction {
     constructor(id, description, value, type){
         this.id = id;
         this.description = description;
-        this.value = formatCurrency(value);
+        this.value = value;
         this.type = type;
     }
 }
 
-export const transactions = [
-    new Transaction(0, "transação 1", 123.456, "REVENUE"),
-    new Transaction(1, "transação 2", 645.321, "REVENUE"),
-    new Transaction(2, "transação 3", 10, "REVENUE"),
-    new Transaction(3, "transação 4", 750, "EXPENSE")
+const transactions = [
+    new Transaction(0, "transação 1", 5, "REVENUE"),
+    new Transaction(1, "transação 2", 10, "REVENUE"),
+    new Transaction(2, "transação 3", 20, "REVENUE"),
+    new Transaction(3, "transação 4", 30, "EXPENSE")
 ];
 
 export function filterTransactions(type){
@@ -22,4 +22,15 @@ export function filterTransactions(type){
     }
 
     return transactions.filter(transaction => transaction.type === type);
+}
+
+export function calculateBalance(){
+    return transactions.reduce((i, transaction) => {
+        if(transaction.type === "REVENUE"){
+            return i + transaction.value;
+        }
+        if(transaction.type === "EXPENSE"){
+            return i - transaction.value;
+        }
+    }, 0);
 }
